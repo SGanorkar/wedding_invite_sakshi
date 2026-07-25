@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sakshi ♥ Sanket — Wedding Invitation</title>
+<meta name="theme-color" content="#3B0918">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Yatra+One&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon-deep:#2E0713;
+    --maroon:#3B0918;
+    --burgundy:#7D1935;
+    --burgundy-light:#A8385A;
+    --gold:#C9A227;
+    --gold-light:#E8C874;
+    --ivory:#FBF3E7;
+    --ivory-dim:#E9D9C4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--maroon-deep);
+    color:var(--ivory);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3,.display{font-family:'Cormorant Garamond',serif;}
+  .devanagari{font-family:'Yatra One',cursive; font-weight:400;}
+  a{color:inherit;}
+  .gold-text{color:var(--gold-light);}
+
+  /* ===== Loader ===== */
+  #loader{
+    position:fixed; inset:0; z-index:999;
+    background:radial-gradient(ellipse at center, var(--burgundy) 0%, var(--maroon-deep) 75%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transition:opacity 0.9s ease, visibility 0.9s ease;
+  }
+  #loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .seal{
+    width:120px; height:120px; border-radius:50%;
+    border:3px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Yatra One',cursive; font-size:2.2rem; color:var(--gold-light);
+    cursor:pointer;
+    box-shadow:0 0 40px rgba(201,162,39,0.35);
+    animation:pulseSeal 2.4s ease-in-out infinite;
+    transition:transform .3s ease;
+  }
+  .seal:hover{transform:scale(1.06);}
+  @keyframes pulseSeal{
+    0%,100%{box-shadow:0 0 25px rgba(201,162,39,0.25);}
+    50%{box-shadow:0 0 55px rgba(201,162,39,0.55);}
+  }
+  .loader-label{margin-top:26px; letter-spacing:3px; font-size:0.78rem; text-transform:uppercase; color:var(--ivory-dim);}
+
+  /* ===== Sections ===== */
+  section{
+    position:relative;
+    padding:110px 24px;
+    max-width:900px;
+    margin:0 auto;
+    text-align:center;
+    overflow:hidden;
+  }
+  .divider{
+    width:60px; height:2px; background:var(--gold);
+    margin:28px auto; opacity:0.8;
+  }
+  .eyebrow{
+    letter-spacing:4px; text-transform:uppercase; font-size:0.72rem;
+    color:var(--gold-light); margin-bottom:14px;
+  }
+  .fade-up{
+    opacity:0; transform:translateY(28px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .fade-up.in-view{opacity:1; transform:translateY(0);}
+
+  /* ===== Hero ===== */
+  #hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(125,25,53,0.55), transparent 60%),
+      var(--maroon-deep);
+    padding-top:60px;
+    position:relative;
+  }
+  .ganesh-blessing{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    margin-bottom:20px;
+  }
+  .ganesh-icon{
+    width:200px; height:auto; opacity:0.95;
+    border-radius:50%;
+    border:2px solid var(--gold);
+  }
+  .blessing-text{font-size:0.85rem; letter-spacing:1px; color:var(--gold-light);}
+  .monogram{
+    font-family:'Yatra One',cursive; font-size:1.1rem; color:var(--gold);
+    letter-spacing:2px; margin-bottom:18px;
+  }
+  .hero-title{
+    font-size:clamp(2.8rem,9vw,5.2rem);
+    font-style:italic; font-weight:500;
+    color:var(--ivory);
+  }
+  .hero-title .heart{color:var(--gold); font-style:normal;}
+  .hero-sub{
+    margin-top:22px; font-size:1rem; color:var(--ivory-dim); letter-spacing:1px;
+  }
+  .hero-scroll{
+    margin-top:70px; font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold-light); animation:bounce 2.2s infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);}
+  }
+
+  /* ===== Countdown ===== */
+  #countdown-grid{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-top:36px;
+  }
+  .count-box{
+    width:96px; padding:18px 0;
+    border:1px solid rgba(201,162,39,0.4);
+    border-radius:4px;
+    background:rgba(125,25,53,0.18);
+  }
+  .count-num{font-size:2.1rem; font-family:'Cormorant Garamond',serif; color:var(--gold-light);}
+  .count-label{font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--ivory-dim); margin-top:6px;}
+  .muhurat-line{margin-top:30px; font-size:0.85rem; letter-spacing:1px; color:var(--gold-light);}
+
+  /* ===== Royal Route ===== */
+  #route{padding-bottom:60px;}
+  .route-track{
+    position:relative;
+    max-width:640px; margin:60px auto 0;
+    padding-left:34px;
+  }
+  .route-track::before{
+    content:''; position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--gold), rgba(201,162,39,0.15));
+  }
+  .stop{
+    position:relative; text-align:left; margin-bottom:52px;
+  }
+  .stop:last-child{margin-bottom:0;}
+  .stop::before{
+    content:''; position:absolute; left:-34px; top:4px;
+    width:18px; height:18px; border-radius:50%;
+    background:var(--maroon-deep); border:2px solid var(--gold);
+  }
+  /* Stagger each event's scroll-reveal slightly so they don't all pop at once on fast scrolls */
+  .route-track .stop:nth-child(1){transition-delay:0s;}
+  .route-track .stop:nth-child(2){transition-delay:0.08s;}
+  .route-track .stop:nth-child(3){transition-delay:0.12s;}
+  .route-track .stop:nth-child(4){transition-delay:0.16s;}
+  .stop-city{font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-light);}
+  .stop-title{font-family:'Cormorant Garamond',serif; font-size:1.7rem; margin:6px 0 4px; color:var(--ivory);}
+  .stop-meta{font-size:0.85rem; color:var(--ivory-dim);}
+
+  /* ===== Venue ===== */
+  #venue{
+    background:linear-gradient(180deg, transparent, rgba(125,25,53,0.25), transparent);
+  }
+  .venue-card{
+    margin-top:32px; padding:36px 30px;
+    border:1px solid rgba(201,162,39,0.35);
+    border-radius:6px;
+    background:rgba(46,7,19,0.5);
+    position:relative;
+  }
+  .venue-card + .venue-card{margin-top:28px;}
+  .venue-label{
+    letter-spacing:3px; text-transform:uppercase; font-size:0.68rem;
+    color:var(--gold-light); margin-bottom:10px; opacity:0.85;
+  }
+  .venue-name{font-size:1.9rem; font-family:'Cormorant Garamond',serif; color:var(--gold-light);}
+  .venue-addr{margin-top:8px; color:var(--ivory-dim);}
+  .map-btn{
+    display:inline-block; margin-top:22px; padding:12px 28px;
+    border:1px solid var(--gold); border-radius:2px;
+    font-size:0.78rem; letter-spacing:2px; text-transform:uppercase;
+    text-decoration:none; color:var(--gold-light);
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  .map-btn:hover{background:var(--gold); color:var(--maroon-deep);}
+
+  footer{
+    text-align:center; padding:50px 24px 60px; color:var(--ivory-dim);
+    font-size:0.85rem;
+    position:relative;
+    overflow:hidden;
+  }
+  footer .hashtag{margin-top:10px; color:var(--gold-light); letter-spacing:1px;}
+
+  /* ===== Decorative motifs ===== */
+  .toran-wrap{position:absolute; top:0; left:0; right:0; display:flex; justify-content:center; overflow:hidden;}
+  .divider-motif{display:flex; justify-content:center; align-items:center; gap:14px; margin:26px auto;}
+  .divider-motif .line{width:70px; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);}
+  .divider-motif svg{transform-box:fill-box; transform-origin:center;}
+  .corner-flourish{position:absolute; width:70px; height:70px; opacity:0.5;}
+  .corner-flourish.tl{top:18px; left:18px; transform:rotate(0deg);}
+  .corner-flourish.tr{top:18px; right:18px; transform:scaleX(-1);}
+
+  /* ===== Music toggle ===== */
+  #music-toggle{
+    position:fixed; bottom:22px; right:22px; z-index:500;
+    width:48px; height:48px; border-radius:50%;
+    background:var(--maroon); border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; color:var(--gold-light); font-size:1.1rem;
+    box-shadow:0 2px 14px rgba(0,0,0,0.4);
+  }
+  #music-toggle.playing svg{animation:spinDisc 3s linear infinite;}
+  @keyframes spinDisc{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  /* ===== Mandala / Rangoli Motion Graphics ===== */
+  .mandala-layer{
+    position:absolute; inset:0; z-index:-1;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; pointer-events:none;
+  }
+  .mandala-svg{color:var(--gold);}
+  #hero .mandala-svg{width:min(130vw,920px); height:min(130vw,920px); opacity:0.12;}
+  #countdown .mandala-svg{width:420px; height:420px; opacity:0.09;}
+  #route .mandala-svg{width:560px; height:560px; opacity:0.07;}
+  #venue .mandala-svg{width:460px; height:460px; opacity:0.1;}
+  footer .mandala-svg{width:280px; height:280px; opacity:0.13;}
+
+  @keyframes spinCW{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  @keyframes spinCCW{ from{transform:rotate(0deg);} to{transform:rotate(-360deg);} }
+  .spin-cw{animation-name:spinCW; animation-timing-function:linear; animation-iteration-count:infinite; transform-box:fill-box; transform-origin:center;}
+  .spin-ccw{animation-name:spinCCW; animation-timing-function:linear; animation-iteration-count:infinite; transform-box:fill-box; transform-origin:center;}
+  .spin-slow{animation-duration:140s;}
+  .spin-med{animation-duration:90s;}
+  .spin-fast{animation-duration:55s;}
+
+  .loader-ring-wrap{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    pointer-events:none;
+  }
+  .loader-ring{width:230px; height:230px; color:var(--gold); opacity:0.4;}
+
+  /* ===== Falling Flower Petals ===== */
+  .petals-layer{
+    position:fixed; inset:0; z-index:300; pointer-events:none; overflow:hidden;
+  }
+  .petal{
+    position:absolute; top:-40px;
+    animation-name:petalFall; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  @keyframes petalFall{
+    0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+    8%{ opacity:0.9; }
+    92%{ opacity:0.85; }
+    100%{ transform:translateY(110vh) translateX(var(--drift,40px)) rotate(var(--rot,360deg)); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
+  <defs>
+    <path id="petalOuter" d="M100 6 C116 32 116 56 100 66 C84 56 84 32 100 6 Z"/>
+    <path id="petalInner" d="M100 34 C110 50 110 62 100 68 C90 62 90 50 100 34 Z"/>
+  </defs>
+  <symbol id="rangoli-mandala" viewBox="0 0 200 200">
+    <g fill="none" stroke="currentColor">
+      <circle cx="100" cy="100" r="96" stroke-width="0.6" opacity="0.55"/>
+      <circle cx="100" cy="100" r="80" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="100" cy="100" r="62" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="100" cy="100" r="44" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="100" cy="100" r="8" stroke-width="1" opacity="0.6"/>
+    </g>
+    <g fill="currentColor" opacity="0.55">
+      <use href="#petalOuter" transform="rotate(0 100 100)"/>
+      <use href="#petalOuter" transform="rotate(30 100 100)"/>
+      <use href="#petalOuter" transform="rotate(60 100 100)"/>
+      <use href="#petalOuter" transform="rotate(90 100 100)"/>
+      <use href="#petalOuter" transform="rotate(120 100 100)"/>
+      <use href="#petalOuter" transform="rotate(150 100 100)"/>
+      <use href="#petalOuter" transform="rotate(180 100 100)"/>
+      <use href="#petalOuter" transform="rotate(210 100 100)"/>
+      <use href="#petalOuter" transform="rotate(240 100 100)"/>
+      <use href="#petalOuter" transform="rotate(270 100 100)"/>
+      <use href="#petalOuter" transform="rotate(300 100 100)"/>
+      <use href="#petalOuter" transform="rotate(330 100 100)"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.5">
+      <use href="#petalInner" transform="rotate(15 100 100)"/>
+      <use href="#petalInner" transform="rotate(45 100 100)"/>
+      <use href="#petalInner" transform="rotate(75 100 100)"/>
+      <use href="#petalInner" transform="rotate(105 100 100)"/>
+      <use href="#petalInner" transform="rotate(135 100 100)"/>
+      <use href="#petalInner" transform="rotate(165 100 100)"/>
+      <use href="#petalInner" transform="rotate(195 100 100)"/>
+      <use href="#petalInner" transform="rotate(225 100 100)"/>
+      <use href="#petalInner" transform="rotate(255 100 100)"/>
+      <use href="#petalInner" transform="rotate(285 100 100)"/>
+      <use href="#petalInner" transform="rotate(315 100 100)"/>
+      <use href="#petalInner" transform="rotate(345 100 100)"/>
+    </g>
+  </symbol>
+
+  <!-- Petal shape for the falling-flowers layer -->
+  <symbol id="petal-shape" viewBox="0 0 20 28">
+    <path d="M10 0 C18 6 18 20 10 28 C2 20 2 6 10 0 Z"/>
+  </symbol>
+</svg>
+
+<!-- Falling flower petals, drift down across the whole page -->
+<div class="petals-layer" id="petalsLayer"></div>
+
+<div id="loader">
+  <div class="loader-ring-wrap">
+    <svg class="loader-ring spin-cw spin-med" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg>
+  </div>
+  <div class="seal" id="sealBtn">S.S</div>
+  <div class="loader-label">Tap the seal to open</div>
+</div>
+
+<section id="hero">
+  <div class="mandala-layer"><svg class="mandala-svg spin-cw spin-slow" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg></div>
+  <div class="toran-wrap">
+    <svg width="360" height="60" viewBox="0 0 360 60" fill="none">
+      <path d="M0 4 Q90 40 180 4 T360 4" stroke="#C9A227" stroke-width="1.5" opacity="0.7"/>
+      <g fill="#C9A227">
+        <path d="M20 4 q6 22 -6 30 q-12 -8 -6 -30 z"/>
+        <path d="M80 4 q6 26 -6 34 q-12 -8 -6 -34 z"/>
+        <path d="M140 4 q6 22 -6 30 q-12 -8 -6 -30 z"/>
+        <path d="M180 4 q6 28 -6 36 q-12 -8 -6 -36 z"/>
+        <path d="M220 4 q6 22 -6 30 q-12 -8 -6 -30 z"/>
+        <path d="M280 4 q6 26 -6 34 q-12 -8 -6 -34 z"/>
+        <path d="M340 4 q6 22 -6 30 q-12 -8 -6 -30 z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ganesh-blessing">
+    <img class="ganesh-icon" src="ganesh.png" alt="Lord Ganesha">
+    <div class="blessing-text devanagari">श्री गणेशाय नमः</div>
+  </div>
+  <div class="monogram devanagari">॥ शुभ विवाह ॥</div>
+  <h1 class="hero-title">Sakshi <span class="heart">♥</span> Sanket</h1>
+  <p class="hero-sub">Two families · One celebration · Forever begins</p>
+  <div class="hero-scroll">Scroll to begin the journey</div>
+</section>
+
+<section id="countdown" class="fade-up">
+  <div class="mandala-layer"><svg class="mandala-svg spin-ccw spin-med" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg></div>
+  <div class="eyebrow">The Sacred Day Draws Near</div>
+  <h2 style="font-size:clamp(1.8rem,4vw,2.6rem); font-style:italic;">Until Forever Begins</h2>
+  <div class="divider"></div>
+  <div id="countdown-grid">
+    <div class="count-box"><div class="count-num" id="c-days">–</div><div class="count-label">Days</div></div>
+    <div class="count-box"><div class="count-num" id="c-hours">–</div><div class="count-label">Hours</div></div>
+    <div class="count-box"><div class="count-num" id="c-mins">–</div><div class="count-label">Mins</div></div>
+    <div class="count-box"><div class="count-num" id="c-secs">–</div><div class="count-label">Secs</div></div>
+  </div>
+  <div class="muhurat-line">Shubh Muhurat · 10:45 AM · Thursday, 20th August 2026</div>
+</section>
+
+<div class="divider-motif">
+  <span class="line"></span>
+  <svg class="spin-cw spin-fast" width="30" height="30" viewBox="0 0 30 30" fill="none">
+    <g fill="#E8C874">
+      <ellipse cx="15" cy="15" rx="3.2" ry="6" transform="rotate(0 15 15)"/>
+      <ellipse cx="15" cy="15" rx="3.2" ry="6" transform="rotate(45 15 15)"/>
+      <ellipse cx="15" cy="15" rx="3.2" ry="6" transform="rotate(90 15 15)"/>
+      <ellipse cx="15" cy="15" rx="3.2" ry="6" transform="rotate(135 15 15)"/>
+      <circle cx="15" cy="15" r="2.4" fill="#3B0918" stroke="#C9A227"/>
+    </g>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<section id="route" class="fade-up">
+  <div class="mandala-layer"><svg class="mandala-svg spin-cw spin-slow" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg></div>
+  <div class="eyebrow">Four Days · Two Towns · One Story</div>
+  <h2 style="font-size:clamp(1.8rem,4vw,2.6rem); font-style:italic;">The Royal Route</h2>
+  <div class="divider"></div>
+  <div class="route-track">
+    <div class="stop fade-up">
+      <div class="stop-city">Shendurjana Ghat · At Our Residence, In Front Of Bus Stand</div>
+      <div class="stop-title">Mehendi</div>
+      <div class="stop-meta">Tuesday, 18th August · 6:00 PM</div>
+      <div class="stop-meta">Dress Code: Shades of Green</div>
+    </div>
+    <div class="stop fade-up">
+      <div class="stop-city">Shendurjana Ghat · At Our Residence, In Front Of Bus Stand</div>
+      <div class="stop-title">Haldi</div>
+      <div class="stop-meta">Wednesday, 19th August · 9:00 AM</div>
+      <div class="stop-meta">Dress Code: Shades of Pink</div>
+    </div>
+    <div class="stop fade-up">
+      <div class="stop-city">Amravati · Silver Star Celebration Hall, Rahatgaon Road</div>
+      <div class="stop-title">Sangeet</div>
+      <div class="stop-meta">Wednesday, 19th August · 7:00 PM onwards</div>
+      <div class="stop-meta">Dress Code: Preferably Glam</div>
+    </div>
+    <div class="stop fade-up">
+      <div class="stop-city">Amravati · Silver Star Celebration Hall, Rahatgaon Road</div>
+      <div class="stop-title">The Wedding</div>
+      <div class="stop-meta">Thursday, 20th August · Muhurat 10:45 AM</div>
+      <div class="stop-meta">Dress Code: Traditional Attires, Dress Royal</div>
+    </div>
+</section>
+
+<div class="divider-motif">
+  <span class="line"></span>
+  <svg class="spin-ccw spin-fast" width="34" height="34" viewBox="0 0 34 34" fill="none">
+    <path d="M17 4 C22 8 24 16 17 30 C10 16 12 8 17 4 Z" stroke="#E8C874" stroke-width="1.2" fill="none"/>
+    <circle cx="17" cy="14" r="3" fill="#C9A227"/>
+    <path d="M17 4 L17 30" stroke="#E8C874" stroke-width="0.8"/>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<section id="venue" class="fade-up">
+  <div class="mandala-layer"><svg class="mandala-svg spin-ccw spin-med" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg></div>
+  <div class="eyebrow">Where The Celebrations Happen</div>
+  <h2 style="font-size:clamp(1.8rem,4vw,2.6rem); font-style:italic;">The Venues</h2>
+  <div class="divider"></div>
+
+  <div class="venue-card">
+    <svg class="corner-flourish tl" viewBox="0 0 70 70" fill="none"><path d="M4 4 Q4 40 40 40" stroke="#C9A227" stroke-width="1.3"/><circle cx="4" cy="4" r="3" fill="#C9A227"/></svg>
+    <svg class="corner-flourish tr" viewBox="0 0 70 70" fill="none"><path d="M4 4 Q4 40 40 40" stroke="#C9A227" stroke-width="1.3"/><circle cx="4" cy="4" r="3" fill="#C9A227"/></svg>
+    <div class="venue-label">The Wedding</div>
+    <div class="venue-name">Silver Star Celebration Hall</div>
+    <div class="venue-addr">Rahatgaon Road, Amravati, Maharashtra</div>
+    <a class="map-btn" href="https://maps.app.goo.gl/UMw55XHbbX3JGRMk9" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+</section>
+
+<footer>
+  <div class="mandala-layer"><svg class="mandala-svg spin-ccw spin-med" viewBox="0 0 200 200"><use href="#rangoli-mandala"/></svg></div>
+  <div class="devanagari" style="color:var(--gold-light); font-size:1.1rem;">॥ मंगल कार्य ॥</div>
+  <div>Sakshi &amp; Sanket · 20th August 2026 · Amravati</div>
+  <div class="hashtag">A warm welcome from the Bele family</div>
+</footer>
+
+<button id="music-toggle" title="Play music">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#C9A227" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#C9A227"/></svg>
+</button>
+
+<!-- Audio file must sit in the SAME folder as this index.html -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="wedding_invite_fr_2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const loader = document.getElementById('loader');
+  const audio = document.getElementById('bg-audio');
+  const musicBtn = document.getElementById('music-toggle');
+
+  function playAudio(){
+    audio.play().then(()=>{
+      musicBtn.classList.add('playing');
+    }).catch((err)=>{
+      // Autoplay was blocked by the browser, or the file wasn't found.
+      // Make sure wedding_invite_fr_2.mp3 sits next to this index.html.
+      console.warn('Audio could not start automatically:', err);
+    });
+  }
+
+  // Seal tap: dismiss loader and start music (this user gesture satisfies autoplay policies)
+  document.getElementById('sealBtn').addEventListener('click', () => {
+    loader.classList.add('hide');
+    playAudio();
+  });
+
+  // Fallback: auto-dismiss loader after 6s even if the seal isn't tapped.
+  // Music will NOT auto-start in that case — browsers require a user gesture.
+  setTimeout(()=>loader.classList.add('hide'), 6000);
+
+  // Manual play/pause toggle
+  musicBtn.addEventListener('click', ()=>{
+    if(audio.paused){
+      playAudio();
+    } else {
+      audio.pause();
+      musicBtn.classList.remove('playing');
+    }
+  });
+
+  // Countdown to Aug 20 2026, 10:45 AM
+  const weddingDate = new Date('2026-08-20T10:45:00');
+  function tick(){
+    const now = new Date();
+    let diff = weddingDate - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('c-days').textContent = days;
+    document.getElementById('c-hours').textContent = hours;
+    document.getElementById('c-mins').textContent = mins;
+    document.getElementById('c-secs').textContent = secs;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Scroll reveal — this also picks up each individual event/stop and venue card,
+  // since they now carry the .fade-up class themselves.
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('in-view');
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+  // Generate falling flower petals across the whole page
+  (function(){
+    const layer = document.getElementById('petalsLayer');
+    const colors = ['#E8C874', '#A8385A', '#C9A227'];
+    const total = 16;
+    for(let i = 0; i < total; i++){
+      const petal = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      petal.setAttribute('viewBox', '0 0 20 28');
+      petal.classList.add('petal');
+      const size = 10 + Math.random() * 10;
+      petal.style.width = size + 'px';
+      petal.style.height = (size * 1.4) + 'px';
+      petal.style.left = (Math.random() * 100) + '%';
+      petal.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+      petal.style.setProperty('--rot', (Math.random() > 0.5 ? 360 : -360) + 'deg');
+      const dur = 9 + Math.random() * 8;
+      petal.style.animationDuration = dur + 's';
+      petal.style.animationDelay = (-Math.random() * dur) + 's';
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#petal-shape');
+      use.setAttribute('fill', colors[i % colors.length]);
+      use.setAttribute('opacity', (0.5 + Math.random() * 0.4).toFixed(2));
+      petal.appendChild(use);
+      layer.appendChild(petal);
+    }
+  })();
+</script>
+
+</body>
+</html>
